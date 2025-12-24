@@ -1,4 +1,7 @@
+import useContextHook from "../hooks/useContextHook.jsx";
+
 const Button = ({ symbol }) => {
+  const { dispatch } = useContextHook();
   return (
     <button
       className={`w-full ${
@@ -7,7 +10,12 @@ const Button = ({ symbol }) => {
           : symbol.bg === 2
           ? "bg-(--other-operations-light) dark:bg-(--other-operations-dark) hover:bg-(--other-operations-light)/70 dark:hover:bg-(--other-operations-dark)/70"
           : "bg-(--numbers-light) dark:bg-(--numbers-dark) hover:bg-(--numbers-light)/70 dark:hover:bg-(--numbers-dark)/70"
-      } py-4 text-2xl  rounded-lg text-(--text) dark:text-(--white) cursor-pointer`}
+      } py-4 text-2xl ${
+        symbol.value === "clear" || symbol.value === "backspace"
+          ? "col-span-2"
+          : ""
+      } rounded-lg text-(--text) dark:text-(--white) cursor-pointer`}
+      onClick={() => dispatch({ type: symbol.type, payload: symbol.value })}
     >
       {symbol.label}
     </button>
