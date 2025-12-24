@@ -1,1 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-light: #f1f1f1;
+  --bg-dark: #222222;
+  --white: #fff;
+  --black: #000;
+  --toggler-bg-dark: #181818;
+  --toggler-bg-light: #dcdcdc;
+
+  --text: #2a2a2a;
+  --primary: #fb9c30;
+  --operations: #d97d15;
+  --other-operations-light: #d4d4d4;
+  --other-operations-dark: #373737;
+  --numbers-light: #dddddd;
+  --numbers-dark: #494949;
+
+  --calculator-bg: #313131;
+  --screen-bg-light: #dbdbdb;
+  --screen-bg-dark: #292929;
+  --button-bg: #373737;
+}
+
+* {
+    font-family: "Poppins";
+}
