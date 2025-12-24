@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useState } from "react";
 import { Context } from "./Context.jsx";
+import { simpleEvalation } from "../utils/simpleEvaluation.js";
 
 const ContextProvider = ({ children }) => {
   const [theme, setTheme] = useState("light");
@@ -16,18 +17,57 @@ const ContextProvider = ({ children }) => {
     }
   };
 
-  const operate = () => {};
-
   const reducer = (state, { type, payload }) => {
     switch (type) {
       case "NUMBER":
         return { ...state, input: state.input + payload };
       case "SIMPLE":
-        break;
+        if (!state.operator) {
+          return {
+            ...state,
+            accumulator: Number(state.input ? state.input : "0"),
+            operator: payload,
+            input: "",
+          };
+        } else if (state.operator && !state.input) {
+          return {
+            ...state,
+            operator: payload,
+          };
+        } else {
+          const result = simpleEvalation(
+            state.accumulator,
+            state.operator,
+            state.input
+          );
+
+          return {
+            ...state,
+            accumulator: result,
+            operator: payload,
+            input: "",
+          };
+        }
+
       case "POINT":
         break;
       case "EVALUATE":
-        break;
+        if (!state.accumulator || !state.operator || !state.input) {
+          return state;
+        } else {
+          const result = simpleEvalation(
+            state.accumulator,
+            state.operator,
+            state.input
+          );
+
+          return {
+            ...state,
+            accumulator: result,
+            operator: null,
+            input: "",
+          };
+        }
       case "REMOVE":
         break;
 
@@ -68,7 +108,6 @@ const ContextProvider = ({ children }) => {
 
   const value = {
     theme,
-    operate,
     toggleTheme,
     accumulator,
     operator,
