@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from "react";
+import { useReducer, useState } from "react";
 import { Context } from "./Context.jsx";
 import { simpleEvaluation } from "../utils/simpleEvaluation.js";
 import { complexEvaluation } from "../utils/complexEvaluation.js";
@@ -21,6 +21,9 @@ const ContextProvider = ({ children }) => {
   const reducer = (state, { type, payload }) => {
     switch (type) {
       case "NUMBER":
+        if (!state.input && !state.operator && payload === "0") {
+          return state;
+        }
         if ((state.accumulator || state.accumulator === 0) && !state.operator) {
           return { ...state, accumulator: null, input: payload };
         }
@@ -78,6 +81,10 @@ const ContextProvider = ({ children }) => {
         }
 
       case "POINT":
+        if (state.input.includes(".")) {
+          return state;
+        }
+
         if (!state.accumulator && state.accumulator !== 0) {
           if (state.input) {
             return { ...state, input: state.input + payload };
@@ -135,14 +142,6 @@ const ContextProvider = ({ children }) => {
     operator: null,
     input: "",
   });
-
-  useEffect(() => {
-    console.log("===================");
-    console.log("ACCUMULATOR: ", accumulator);
-    console.log("OPERATOR: ", operator);
-    console.log("INPUT: ", input);
-    console.log("===================");
-  }, [accumulator, operator, input]);
 
   const value = {
     theme,
