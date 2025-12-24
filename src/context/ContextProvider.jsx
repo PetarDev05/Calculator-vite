@@ -20,6 +20,9 @@ const ContextProvider = ({ children }) => {
   const reducer = (state, { type, payload }) => {
     switch (type) {
       case "NUMBER":
+        if ((state.accumulator || state.accumulator === 0) && !state.operator) {
+          return { ...state, accumulator: null, input: payload };
+        }
         return { ...state, input: state.input + payload };
       case "SIMPLE":
         if (!state.operator) {
@@ -50,9 +53,30 @@ const ContextProvider = ({ children }) => {
         }
 
       case "POINT":
-        break;
+        if (!state.accumulator) {
+          if (state.input) {
+            return { ...state, input: state.input + payload };
+          } else {
+            return { ...state, input: "0" + payload };
+          }
+        } else {
+          if (!state.operator) {
+            return { ...state, input: "0" + payload, accumulator: null };
+          } else {
+            if (state.input) {
+            return { ...state, input: state.input + payload };
+          } else {
+            return { ...state, input: "0" + payload };
+          }
+          }
+        }
+
       case "EVALUATE":
-        if (!state.accumulator || !state.operator || !state.input) {
+        if (
+          (!state.accumulator && state.accumulator !== 0) ||
+          !state.operator ||
+          !state.input
+        ) {
           return state;
         } else {
           const result = simpleEvalation(
@@ -69,8 +93,12 @@ const ContextProvider = ({ children }) => {
           };
         }
       case "REMOVE":
-        break;
-
+        if (payload === "clear") {
+          return { ...state, accumulator: null, operator: null, input: "" };
+        } else {
+          console.log("backspace");
+          return state;
+        }
       default:
         return state;
     }
@@ -90,22 +118,6 @@ const ContextProvider = ({ children }) => {
     console.log("===================");
   }, [accumulator, operator, input]);
 
-  const display = (accumulator, operator, input) => {
-    if (input !== "") {
-      return `${accumulator ?? ""}${operator ?? ""}${input}`;
-    }
-
-    if (operator !== null) {
-      return `${accumulator ?? ""}${operator}`;
-    }
-
-    if (accumulator !== null) {
-      return String(accumulator);
-    }
-
-    return "0";
-  };
-
   const value = {
     theme,
     toggleTheme,
@@ -113,7 +125,6 @@ const ContextProvider = ({ children }) => {
     operator,
     input,
     dispatch,
-    display,
   };
 
   return <Context.Provider value={value}>{children}</Context.Provider>;
