@@ -5,7 +5,7 @@ import {
   division,
 } from "./simpleCalculations.js";
 
-export const simpleEvalation = (accumulator, operator, input) => {
+export const simpleEvaluation = (accumulator, operator, input) => {
   let result;
   const numericInput = Number(input);
   switch (operator) {

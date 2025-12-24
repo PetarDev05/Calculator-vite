@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useState } from "react";
 import { Context } from "./Context.jsx";
-import { simpleEvalation } from "../utils/simpleEvaluation.js";
+import { simpleEvaluation } from "../utils/simpleEvaluation.js";
 
 const ContextProvider = ({ children }) => {
   const [theme, setTheme] = useState("light");
@@ -40,7 +40,7 @@ const ContextProvider = ({ children }) => {
                 operator: payload,
               };
             } else {
-              const result = simpleEvalation(
+              const result = simpleEvaluation(
                 state.accumulator,
                 state.operator,
                 state.input
@@ -59,7 +59,7 @@ const ContextProvider = ({ children }) => {
         }
 
       case "POINT":
-        if (!state.accumulator) {
+        if (!state.accumulator && state.accumulator !== 0) {
           if (state.input) {
             return { ...state, input: state.input + payload };
           } else {
@@ -67,7 +67,7 @@ const ContextProvider = ({ children }) => {
           }
         } else {
           if (!state.operator) {
-            return { ...state, input: "0" + payload, accumulator: null };
+            return { ...state, accumulator: null, input: "0" + payload };
           } else {
             if (state.input) {
               return { ...state, input: state.input + payload };
@@ -85,7 +85,7 @@ const ContextProvider = ({ children }) => {
         ) {
           return state;
         } else {
-          const result = simpleEvalation(
+          const result = simpleEvaluation(
             state.accumulator,
             state.operator,
             state.input
