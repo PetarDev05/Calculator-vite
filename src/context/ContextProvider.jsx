@@ -59,6 +59,9 @@ const ContextProvider = ({ children }) => {
           return { ...state, operator: payload };
         }
 
+      case "COMPLEX":
+        break;
+
       case "POINT":
         if (!state.accumulator && state.accumulator !== 0) {
           if (state.input) {
