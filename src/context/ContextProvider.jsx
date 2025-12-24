@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useState } from "react";
 import { Context } from "./Context.jsx";
 import { simpleEvaluation } from "../utils/simpleEvaluation.js";
+import { complexEvaluation } from "../utils/complexEvaluation.js";
 
 const ContextProvider = ({ children }) => {
   const [theme, setTheme] = useState("light");
@@ -60,7 +61,21 @@ const ContextProvider = ({ children }) => {
         }
 
       case "COMPLEX":
-        break;
+        if (state.operator) {
+          return state;
+        }
+
+        if (!state.accumulator && !state.input) {
+          return state;
+        }
+
+        if (!state.accumulator && state.accumulator !== 0) {
+          const result = complexEvaluation(payload, Number(state.input));
+          return { ...state, accumulator: Number(result), input: "" };
+        } else {
+          const result = complexEvaluation(payload, state.accumulator);
+          return { ...state, accumulator: Number(result), input: "" };
+        }
 
       case "POINT":
         if (!state.accumulator && state.accumulator !== 0) {
