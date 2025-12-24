@@ -24,6 +24,7 @@ const ContextProvider = ({ children }) => {
           return { ...state, accumulator: null, input: payload };
         }
         return { ...state, input: state.input + payload };
+
       case "SIMPLE":
         if (!state.accumulator) {
           return {
@@ -98,12 +99,13 @@ const ContextProvider = ({ children }) => {
             input: "",
           };
         }
+
       case "REMOVE":
         if (payload === "clear") {
           return { ...state, accumulator: null, operator: null, input: "" };
         } else {
-          console.log("backspace");
-          return state;
+          const newInput = state.input.slice(0, -1);
+          return { ...state, input: newInput };
         }
       default:
         return state;
