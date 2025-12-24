@@ -25,31 +25,37 @@ const ContextProvider = ({ children }) => {
         }
         return { ...state, input: state.input + payload };
       case "SIMPLE":
-        if (!state.operator) {
+        if (!state.accumulator) {
           return {
             ...state,
             accumulator: Number(state.input ? state.input : "0"),
             operator: payload,
             input: "",
           };
-        } else if (state.operator && !state.input) {
-          return {
-            ...state,
-            operator: payload,
-          };
         } else {
-          const result = simpleEvalation(
-            state.accumulator,
-            state.operator,
-            state.input
-          );
+          if (state.operator) {
+            if (!state.input) {
+              return {
+                ...state,
+                operator: payload,
+              };
+            } else {
+              const result = simpleEvalation(
+                state.accumulator,
+                state.operator,
+                state.input
+              );
 
-          return {
-            ...state,
-            accumulator: result,
-            operator: payload,
-            input: "",
-          };
+              return {
+                ...state,
+                accumulator: result,
+                operator: payload,
+                input: "",
+              };
+            }
+          }
+
+          return { ...state, operator: payload };
         }
 
       case "POINT":
@@ -64,10 +70,10 @@ const ContextProvider = ({ children }) => {
             return { ...state, input: "0" + payload, accumulator: null };
           } else {
             if (state.input) {
-            return { ...state, input: state.input + payload };
-          } else {
-            return { ...state, input: "0" + payload };
-          }
+              return { ...state, input: state.input + payload };
+            } else {
+              return { ...state, input: "0" + payload };
+            }
           }
         }
 
