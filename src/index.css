@@ -10,7 +10,7 @@
   --white: #fff;
   --black: #000;
   --toggler-bg-dark: #181818;
-  --toggler-bg-light: #dcdcdc;
+  --toggler-bg-light: #e4e4e4;
 
   --text: #2a2a2a;
   --primary: #fb9c30;
@@ -23,7 +23,6 @@
   --calculator-bg: #313131;
   --screen-bg-light: #dbdbdb;
   --screen-bg-dark: #292929;
-  --button-bg: #373737;
 }
 
 * {
