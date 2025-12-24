@@ -9,13 +9,10 @@ const ContextProvider = ({ children }) => {
   const html = document.documentElement;
 
   const toggleTheme = () => {
-    if (theme === "light") {
-      html.classList.add("dark");
-      setTheme("dark");
-    } else {
-      html.classList.remove("dark");
-      setTheme("light");
-    }
+    theme === "light"
+      ? html.classList.add("dark")
+      : html.classList.remove("dark");
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
   const reducer = (state, { type, payload }) => {
@@ -37,31 +34,29 @@ const ContextProvider = ({ children }) => {
             operator: payload,
             input: "",
           };
-        } else {
-          if (state.operator) {
-            if (!state.input) {
-              return {
-                ...state,
-                operator: payload,
-              };
-            } else {
-              const result = simpleEvaluation(
-                state.accumulator,
-                state.operator,
-                state.input
-              );
-
-              return {
-                ...state,
-                accumulator: result,
-                operator: payload,
-                input: "",
-              };
-            }
-          }
-
-          return { ...state, operator: payload };
         }
+        if (state.operator) {
+          if (!state.input) {
+            return {
+              ...state,
+              operator: payload,
+            };
+          }
+          const result = simpleEvaluation(
+            state.accumulator,
+            state.operator,
+            state.input
+          );
+
+          return {
+            ...state,
+            accumulator: result,
+            operator: payload,
+            input: "",
+          };
+        }
+
+        return { ...state, operator: payload };
 
       case "COMPLEX":
         if (state.operator) {
@@ -88,20 +83,18 @@ const ContextProvider = ({ children }) => {
         if (!state.accumulator && state.accumulator !== 0) {
           if (state.input) {
             return { ...state, input: state.input + payload };
-          } else {
-            return { ...state, input: "0" + payload };
           }
-        } else {
-          if (!state.operator) {
-            return { ...state, accumulator: null, input: "0" + payload };
-          } else {
-            if (state.input) {
-              return { ...state, input: state.input + payload };
-            } else {
-              return { ...state, input: "0" + payload };
-            }
-          }
+          return { ...state, input: "0" + payload };
         }
+
+        if (!state.operator) {
+          return { ...state, accumulator: null, input: "0" + payload };
+        }
+
+        if (state.input) {
+          return { ...state, input: state.input + payload };
+        }
+        return { ...state, input: "0" + payload };
 
       case "EVALUATE":
         if (
@@ -132,6 +125,7 @@ const ContextProvider = ({ children }) => {
           const newInput = state.input.slice(0, -1);
           return { ...state, input: newInput };
         }
+        
       default:
         return state;
     }
